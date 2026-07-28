@@ -1,0 +1,160 @@
+body {
+    background: #f4f6f9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #212529;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 65px;
+}
+
+.navbar-brand {
+    font-size: 1.35rem;
+}
+
+.nav-link {
+    transition: .2s;
+}
+
+.nav-link:hover {
+    transform: translateY(-1px);
+}
+
+
+/* TITULOS */
+
+.page-title {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.page-subtitle {
+    color: #6c757d;
+    margin-bottom: 25px;
+}
+
+
+/* CARDS */
+
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+}
+
+.card-header {
+    border-radius: 16px 16px 0 0 !important;
+}
+
+
+/* TABLAS */
+
+.table-container {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .07);
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: .15s;
+}
+
+.table tbody tr:hover {
+    background: #f0f6ff;
+}
+
+
+/* BOTONES */
+
+.btn {
+    border-radius: 9px;
+    font-weight: 500;
+}
+
+.btn-action {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+
+/* FORMULARIOS */
+
+.form-card {
+    max-width: 850px;
+    margin: auto;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border-radius: 9px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .15);
+}
+
+
+/* ESTADOS */
+
+.badge-estado {
+    padding: 7px 11px;
+    border-radius: 20px;
+}
+
+
+/* REPORTES */
+
+.report-card {
+    transition: .2s;
+    height: 100%;
+}
+
+.report-card:hover {
+    transform: translateY(-4px);
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: #212529;
+    color: white;
+    padding: 25px 0;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+}

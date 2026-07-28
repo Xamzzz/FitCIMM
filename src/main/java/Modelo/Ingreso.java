@@ -6,10 +6,12 @@ import java.util.Date;
 public class Ingreso {
 
     private int idIngreso;
-    private int idSocio;
+    private Socio socio;
     private Date fechaIngreso;
     private Time horaIngreso;
 
+    public Ingreso() {
+    }
 
     public int getIdIngreso() {
         return idIngreso;
@@ -19,12 +21,12 @@ public class Ingreso {
         this.idIngreso = idIngreso;
     }
 
-    public int getIdSocio() {
-        return idSocio;
+    public Socio getSocio() {
+        return socio;
     }
 
-    public void setIdSocio(int idSocio) {
-        this.idSocio = idSocio;
+    public void setSocio(Socio socio) {
+        this.socio = socio;
     }
 
     public Date getFechaIngreso() {
@@ -47,7 +49,7 @@ public class Ingreso {
     public String toString() {
         return "Ingreso{" +
                 "idIngreso=" + idIngreso +
-                ", idSocio=" + idSocio +
+                ", socio=" + socio +
                 ", fechaIngreso=" + fechaIngreso +
                 ", horaIngreso=" + horaIngreso +
                 '}';

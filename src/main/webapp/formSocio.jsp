@@ -1,134 +1,201 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="Modelo.Socio"%>
-<%
-Socio socio = (Socio) request.getAttribute("socio");
 
-boolean editar = socio != null;
+<%
+    Socio socio = (Socio) request.getAttribute("socio");
+
+    boolean editar = socio != null;
+
+    String error = (String) request.getAttribute("error");
 %>
 
-<form action="socios" method="post">
+<%@include file="includes/header.jsp"%>
 
-<input type="hidden"
+<div class="form-card">
 
-name="accion"
+    <div class="card">
 
-value="<%= editar ? "actualizar":"guardar"%>">
+        <div class="card-header">
 
-<% if(editar){ %>
+            <h4 class="mb-0">
 
-<input type="hidden"
+                <i class="bi <%=editar ? "bi-pencil-square" : "bi-person-plus-fill"%> me-2"></i>
 
-name="id"
+                <%=editar ? "Editar Socio" : "Registrar Nuevo Socio"%>
 
-value="<%=socio.getIdSocio()%>">
+            </h4>
 
-<% } %>
-<!-- documento -->
-<div class="mb-3">
+        </div>
 
-<label>Documento</label>
 
-<input type="text"
+        <div class="card-body p-4">
 
-class="form-control"
+            <% if(error != null){ %>
 
-name="documento"
+            <div class="alert alert-danger">
 
-value="<%= editar ? socio.getDocumento():""%>">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                <%=error%>
+
+            </div>
+
+            <% } %>
+
+
+            <form action="socios" method="post">
+
+                <input type="hidden"
+                       name="accion"
+                       value="<%=editar ? "actualizar" : "guardar"%>">
+
+
+                <% if(editar){ %>
+
+                <input type="hidden"
+                       name="id"
+                       value="<%=socio.getIdSocio()%>">
+
+                <% } %>
+
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Documento
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               name="documento"
+                               required
+                               value="<%=editar ? socio.getDocumento() : ""%>">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Nombres
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               name="nombres"
+                               required
+                               value="<%=editar ? socio.getNombres() : ""%>">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Apellidos
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               name="apellidos"
+                               required
+                               value="<%=editar ? socio.getApellidos() : ""%>">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Teléfono
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               name="telefono"
+                               required
+                               value="<%=editar ? socio.getTelefono() : ""%>">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Correo electrónico
+
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               name="correo"
+                               required
+                               value="<%=editar ? socio.getCorreo() : ""%>">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Fecha de nacimiento
+
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               name="fechaNacimiento"
+                               required
+                               value="<%=editar ? socio.getFechaNacimiento() : ""%>">
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4">
+
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a href="socios?accion=listar"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-arrow-left me-1"></i>
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-save-fill me-1"></i>
+
+                        <%=editar ? "Actualizar Socio" : "Guardar Socio"%>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </div>
-<!-- nombre -->
-<div class="mb-3">
 
-<label>Nombre</label>
-
-<input type="text"
-
-class="form-control"
-
-name="nombres"
-
-value="<%= editar ? socio.getNombres():""%>">
-
-</div>
-<!-- apellido -->
-<div class="mb-3">
-
-<label>Apellido</label>
-
-<input type="text"
-
-class="form-control"
-
-name="apellidos"
-
-value="<%= editar ? socio.getApellidos():""%>">
-
-</div>
-
-<!-- telefono -->
-<div class="mb-3">
-
-<label>Telefono</label>
-
-<input type="text"
-
-class="form-control"
-
-name="telefono"
-
-value="<%= editar ? socio.getTelefono():""%>">
-
-</div>
-
-<!-- correo -->
-<div class="mb-3">
-
-<label>Correo</label>
-
-<input type="text"
-
-class="form-control"
-
-name="correo"
-
-value="<%= editar ? socio.getCorreo():""%>">
-
-</div>
-
-
-<!-- fechaNacimiento -->
-<div class="mb-3">
-
-<label>Fecha nacimiento</label>
-
-<input type="date"
-
-class="form-control"
-
-name="fechaNacimiento"
-
-value="<%= editar ? socio.getFechaNacimiento():""%>">
-
-</div>
-
-
-<!-- Guardar -->
-<button
-
-class="btn btn-primary">
-
-Guardar
-
-</button>
-
-<a
-
-href="socios?accion=listar"
-
-class="btn btn-secondary">
-
-Cancelar
-
-</a>
-
+<%@include file="includes/footer.jsp"%>

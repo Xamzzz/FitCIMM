@@ -1,27 +1,23 @@
 package Modelo;
 
-import java.text.DecimalFormat;
-import java.util.Date;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class Membresia {
 
     private int idMembresia;
-    private int idSocio;
-    private int idPlan;
-    private Date fechaInicio;
-    private Date fechaFin;
-    private DecimalFormat valorPagado;
+
+    private Socio socio;
+
+    private Plan plan;
+
+    private LocalDate fechaInicio;
+
+    private LocalDate fechaFin;
+
+    private BigDecimal valorPagado;
 
     public Membresia() {
-    }
-
-    public Membresia(int idMembresia, int idSocio, int idPlan, Date fechaInicio, Date fechaFin, DecimalFormat valorPagado) {
-        this.idMembresia = idMembresia;
-        this.idSocio = idSocio;
-        this.idPlan = idPlan;
-        this.fechaInicio = fechaInicio;
-        this.fechaFin = fechaFin;
-        this.valorPagado = valorPagado;
     }
 
     public int getIdMembresia() {
@@ -32,43 +28,43 @@ public class Membresia {
         this.idMembresia = idMembresia;
     }
 
-    public int getIdSocio() {
-        return idSocio;
+    public Socio getSocio() {
+        return socio;
     }
 
-    public void setIdSocio(int idSocio) {
-        this.idSocio = idSocio;
+    public void setSocio(Socio socio) {
+        this.socio = socio;
     }
 
-    public int getIdPlan() {
-        return idPlan;
+    public Plan getPlan() {
+        return plan;
     }
 
-    public void setIdPlan(int idPlan) {
-        this.idPlan = idPlan;
+    public void setPlan(Plan plan) {
+        this.plan = plan;
     }
 
-    public Date getFechaInicio() {
+    public LocalDate getFechaInicio() {
         return fechaInicio;
     }
 
-    public void setFechaInicio(Date fechaInicio) {
+    public void setFechaInicio(LocalDate fechaInicio) {
         this.fechaInicio = fechaInicio;
     }
 
-    public Date getFechaFin() {
+    public LocalDate getFechaFin() {
         return fechaFin;
     }
 
-    public void setFechaFin(Date fechaFin) {
+    public void setFechaFin(LocalDate fechaFin) {
         this.fechaFin = fechaFin;
     }
 
-    public DecimalFormat getValorPagado() {
+    public BigDecimal getValorPagado() {
         return valorPagado;
     }
 
-    public void setValorPagado(DecimalFormat valorPagado) {
+    public void setValorPagado(BigDecimal valorPagado) {
         this.valorPagado = valorPagado;
     }
 
@@ -76,8 +72,8 @@ public class Membresia {
     public String toString() {
         return "Membresia{" +
                 "idMembresia=" + idMembresia +
-                ", idSocio=" + idSocio +
-                ", idPlan=" + idPlan +
+                ", socio=" + socio +
+                ", plan=" + plan +
                 ", fechaInicio=" + fechaInicio +
                 ", fechaFin=" + fechaFin +
                 ", valorPagado=" + valorPagado +
