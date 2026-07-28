@@ -32,6 +32,10 @@ public class SocioController extends HttpServlet {
                 listar(request, response);
                 break;
 
+            case "detalle":
+                detalle(request, response);
+                break;
+
             case "editar":
                 cargarSocio(request, response);
                 break;
@@ -42,10 +46,9 @@ public class SocioController extends HttpServlet {
 
             default:
                 listar(request, response);
-
         }
-
     }
+
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
@@ -62,9 +65,7 @@ public class SocioController extends HttpServlet {
             case "actualizar":
                 actualizar(request, response);
                 break;
-
         }
-
     }
 
     private void listar(HttpServletRequest request,
@@ -86,31 +87,49 @@ public class SocioController extends HttpServlet {
 
     }
 
+    private void detalle(HttpServletRequest request,
+                         HttpServletResponse response)
+            throws ServletException, IOException {
+
+        try {
+
+            int id = Integer.parseInt(request.getParameter("id"));
+
+            request.setAttribute(
+                    "socio",
+                    service.buscarPorId(id)
+            );
+
+            request.getRequestDispatcher("/detalleSocio.jsp")
+                    .forward(request, response);
+
+        } catch (Exception e) {
+
+            throw new ServletException(e);
+
+        }
+
+    }
+
     private void guardar(HttpServletRequest request,
                          HttpServletResponse response)
             throws IOException, ServletException {
-        System.out.println("Entró al método guardar");
+
         try {
 
             Socio socio = new Socio();
 
             socio.setDocumento(request.getParameter("documento"));
-            socio.setNombres(request.getParameter("nombres" ));
-            socio.setApellidos(request.getParameter("apellidos" ));
-            socio.setTelefono(request.getParameter("telefono" ));
-            socio.setCorreo(request.getParameter("correo" ));
+            socio.setNombres(request.getParameter("nombres"));
+            socio.setApellidos(request.getParameter("apellidos"));
+            socio.setTelefono(request.getParameter("telefono"));
+            socio.setCorreo(request.getParameter("correo"));
             socio.setFechaNacimiento(
                     LocalDate.parse(request.getParameter("fechaNacimiento"))
-
             );
 
             socio.setActivo(true);
-            System.out.println("Documento: " + socio.getDocumento());
-            System.out.println("Nombres: " + socio.getNombres());
-            System.out.println("Apellidos: " + socio.getApellidos());
-            System.out.println("Teléfono: " + socio.getTelefono());
-            System.out.println("Correo: " + socio.getCorreo());
-            System.out.println("Fecha: " + socio.getFechaNacimiento());
+
             service.registrar(socio);
 
             response.sendRedirect("socios?accion=listar");
@@ -158,9 +177,7 @@ public class SocioController extends HttpServlet {
 
             Socio socio = new Socio();
 
-            socio.setIdSocio(
-                    Integer.parseInt(request.getParameter("id"))
-            );
+            socio.setIdSocio(Integer.parseInt(request.getParameter("id")));
 
             socio.setDocumento(request.getParameter("documento"));
             socio.setNombres(request.getParameter("nombres"));
@@ -171,7 +188,7 @@ public class SocioController extends HttpServlet {
                     LocalDate.parse(request.getParameter("fechaNacimiento"))
             );
 
-            socio.setActivo(Boolean.parseBoolean(request.getParameter("activo")));
+            socio.setActivo(true);
 
             service.actualizar(socio);
 
@@ -207,5 +224,5 @@ public class SocioController extends HttpServlet {
         }
 
     }
-}
 
+}

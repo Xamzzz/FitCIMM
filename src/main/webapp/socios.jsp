@@ -1,93 +1,110 @@
-<%@ page contentType="text/html" pageEncoding="UTF-8" %>
-<%@ page import="java.util.List" %>
-<%@ page import="Modelo.Socio" %>
+<%@ page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page import="java.util.List"%>
+<%@ page import="Modelo.Socio"%>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
       rel="stylesheet">
 
-      <a href="formSocio.jsp"
-         class="btn btn-success mb-3">
+<div class="container mt-4">
 
-          Nuevo Socio
+    <h2>Gestión de Socios</h2>
 
-      </a>
+    <a href="formSocio.jsp"
+       class="btn btn-success mb-3">
 
-      <table class="table table-bordered table-hover">
+        Nuevo Socio
 
-          <thead class="table-dark">
+    </a>
 
-          <tr>
+    <table class="table table-bordered table-hover">
 
-              <th>Documento</th>
-              <th>Nombres</th>
-              <th>Apellidos</th>
-              <th>Teléfono</th>
-              <th>Correo</th>
-              <th>FechaNacimiento</th>
-              <th>Estado</th>
+        <thead class="table-dark">
 
-          </tr>
+        <tr>
 
-          </thead>
+            <th>Documento</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Fecha Nacimiento</th>
+            <th>Estado</th>
+            <th>Acciones</th>
 
-          <tbody>
+        </tr>
 
-      <%
-      List<Socio> lista =
-      (List<Socio>)request.getAttribute("listaSocios");
+        </thead>
 
-      if(lista!=null){
+        <tbody>
 
-      for(Socio s: lista){
-      %>
+        <%
 
-      <tr>
+            List<Socio> lista=(List<Socio>)request.getAttribute("listaSocios");
 
-      <td><%=s.getIdSocio()%></td>
+            if(lista!=null){
 
-      <td><%=s.getDocumento()%></td>
+                for(Socio s:lista){
 
-      <td><%=s.getNombres()%></td>
+        %>
 
-      <td><%=s.getApellidos()%></td>
+        <tr>
 
-      <td><%=s.getTelefono()%></td>
+            <td><%=s.getDocumento()%></td>
 
-      <td><%=s.getCorreo()%></td>
+            <td><%=s.getNombres()%></td>
 
-      <td>
+            <td><%=s.getApellidos()%></td>
 
-      <%= s.isActivo() ? "Activo" : "Inactivo"%>
+            <td><%=s.getTelefono()%></td>
 
-      </td>
+            <td><%=s.getCorreo()%></td>
 
-      <td>
+            <td><%=s.getFechaNacimiento()%></td>
 
-      <a class="btn btn-warning btn-sm"
+            <td>
 
-      href="socios?accion=editar&id=<%=s.getIdSocio()%>">
+                <%= s.isActivo() ? "Activo":"Inactivo"%>
 
-      Editar
+            </td>
 
-      </a>
+            <td>
 
-      <a class="btn btn-danger btn-sm"
+                <a class="btn btn-info btn-sm"
+                   href="socios?accion=detalle&id=<%=s.getIdSocio()%>">
 
-      href="socios?accion=inactivar&id=<%=s.getIdSocio()%>">
+                    Detalle
 
-      Inactivar
+                </a>
 
-      </a>
+                <a class="btn btn-warning btn-sm"
+                   href="socios?accion=editar&id=<%=s.getIdSocio()%>">
 
-      </td>
+                    Editar
 
-      </tr>
+                </a>
 
-      <%
-      }
-      }
-      %>
+                <a class="btn btn-danger btn-sm"
+                   onclick="return confirm('¿Desea inactivar este socio?');"
+                   href="socios?accion=inactivar&id=<%=s.getIdSocio()%>">
 
-      </tbody>
+                    Inactivar
 
-      </table>
+                </a>
+
+            </td>
+
+        </tr>
+
+        <%
+
+                }
+
+            }
+
+        %>
+
+        </tbody>
+
+    </table>
+
+</div>
