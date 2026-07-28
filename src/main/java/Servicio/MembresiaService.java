@@ -16,15 +16,6 @@ public class MembresiaService {
 
     public void registrar(Membresia membresia) throws Exception {
 
-        // RN-03
-        if (dao.socioTieneMembresiaActiva(
-                membresia.getSocio().getIdSocio())) {
-
-            throw new Exception(
-                    "El socio ya tiene una membresía vigente.");
-
-        }
-
         Plan plan = planDAO.buscarPorId(
                 membresia.getPlan().getIdPlan());
 
@@ -34,21 +25,31 @@ public class MembresiaService {
 
         }
 
-        // RN-02
+        // Buscar la última fecha de finalización del socio
+        LocalDate ultimaFecha =
+                dao.obtenerUltimaFechaFin(
+                        membresia.getSocio().getIdSocio());
+
+        LocalDate fechaInicio;
+
+        if (ultimaFecha == null) {
+
+            // Primera membresía
+            fechaInicio = LocalDate.now();
+
+        } else {
+
+            // La nueva inicia al día siguiente de la última
+            fechaInicio = ultimaFecha.plusDays(1);
+
+        }
+
+        membresia.setFechaInicio(fechaInicio);
+
         membresia.setFechaFin(
+                fechaInicio.plusDays(plan.getDuracionDias()));
 
-                membresia.getFechaInicio()
-                        .plusDays(plan.getDuracionDias())
-
-        );
-
-        // Copiar valor del plan
-
-        membresia.setValorPagado(
-
-                plan.getValor()
-
-        );
+        membresia.setValorPagado(plan.getValor());
 
         dao.insertar(membresia);
 

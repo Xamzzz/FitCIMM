@@ -1,302 +1,234 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page import="java.util.List"%>
+<%@ page import="Modelo.Membresia"%>
 
-<%@page import="java.util.List"%>
-<%@page import="Modelo.Membresia"%>
+<!DOCTYPE html>
+<html>
 
-<%@include file="includes/header.jsp"%>
+<head>
 
-<%
-    List<Membresia> lista =
-            (List<Membresia>) request.getAttribute("listaMembresias");
+    <meta charset="UTF-8">
 
-    int total = lista == null ? 0 : lista.size();
-%>
+    <title>Gestión de Membresías</title>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-<div class="d-flex justify-content-between align-items-center mb-1">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <div>
+</head>
 
-        <h2 class="page-title">
+<body class="bg-light">
 
-            <i class="bi bi-award-fill text-warning me-2"></i>
+<div class="container mt-5">
 
-            Gestión de Membresías
+    <div class="card shadow">
 
-        </h2>
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
 
-        <p class="page-subtitle">
+            <h3 class="mb-0">
 
-            Administra las membresías de los socios.
+                <i class="bi bi-credit-card-2-front-fill"></i>
 
-        </p>
+                Gestión de Membresías
 
-    </div>
+            </h3>
 
+            <a href="membresias?accion=nuevo"
+               class="btn btn-light">
 
-    <a href="membresias?accion=nuevo"
-       class="btn btn-warning">
+                <i class="bi bi-plus-circle-fill"></i>
 
-        <i class="bi bi-plus-circle-fill me-1"></i>
+                Nueva Membresía
 
-        Nueva Membresía
+            </a>
 
-    </a>
+        </div>
 
-</div>
+        <div class="card-body">
 
+            <table class="table table-hover table-striped align-middle">
 
-<div class="table-container">
+                <thead class="table-dark">
 
+                <tr>
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
+                    <th>ID</th>
 
-        <h5 class="mb-0">
+                    <th>Socio</th>
 
-            <i class="bi bi-list-check me-2"></i>
+                    <th>Plan</th>
 
-            Membresías registradas
+                    <th>Inicio</th>
 
-        </h5>
+                    <th>Fin</th>
 
+                    <th>Valor</th>
 
-        <span class="badge text-bg-warning">
+                    <th>Estado</th>
 
-            <%=total%> registros
+                    <th>Acciones</th>
 
-        </span>
+                </tr>
 
-    </div>
+                </thead>
 
+                <tbody>
 
-    <div class="table-responsive">
+                <%
 
-        <table class="table table-hover">
+                    List<Membresia> lista =
+                            (List<Membresia>)request.getAttribute("listaMembresias");
 
+                    if(lista!=null){
 
-            <thead class="table-dark">
+                        for(Membresia m:lista){
 
-            <tr>
+                %>
 
-                <th>Socio</th>
+                <tr>
 
-                <th>Plan</th>
+                    <td>
 
-                <th>Inicio</th>
+                        <%=m.getIdMembresia()%>
 
-                <th>Finalización</th>
+                    </td>
 
-                <th>Valor pagado</th>
+                    <td>
 
-                <th>Estado</th>
+                        <strong>
 
-                <th class="text-center">Acciones</th>
+                            <%=m.getSocio().getNombres()%>
 
-            </tr>
+                            <%=m.getSocio().getApellidos()%>
 
-            </thead>
+                        </strong>
 
+                    </td>
 
-            <tbody>
-
-
-            <%
-                if(lista != null && !lista.isEmpty()){
-
-                    for(Membresia m : lista){
-            %>
-
-
-            <tr>
-
-
-                <!-- SOCIO -->
-
-                <td>
-
-                    <div class="fw-semibold">
-
-                        <i class="bi bi-person-circle text-primary me-1"></i>
-
-                        <%=m.getSocio().getNombres()%>
-
-                        <%=m.getSocio().getApellidos()%>
-
-                    </div>
-
-                    <small class="text-muted">
-
-                        Socio #<%=m.getSocio().getIdSocio()%>
-
-                    </small>
-
-                </td>
-
-
-                <!-- PLAN -->
-
-                <td>
-
-                    <span class="badge bg-primary">
-
-                        <i class="bi bi-card-list me-1"></i>
+                    <td>
 
                         <%=m.getPlan().getNombre()%>
 
-                    </span>
+                    </td>
 
-                </td>
+                    <td>
 
+                        <%=m.getFechaInicio()%>
 
-                <!-- FECHA INICIO -->
+                    </td>
 
-                <td>
+                    <td>
 
-                    <i class="bi bi-calendar-event me-1"></i>
+                        <%=m.getFechaFin()%>
 
-                    <%=m.getFechaInicio()%>
+                    </td>
 
-                </td>
+                    <td>
 
+                        $ <%=m.getValorPagado()%>
 
-                <!-- FECHA FIN -->
+                    </td>
 
-                <td>
+                    <td>
 
-                    <i class="bi bi-calendar-check me-1"></i>
+                        <%
 
-                    <%=m.getFechaFin()%>
+                            if(m.getDiasRestantes() < 0){
 
-                </td>
+                        %>
 
+                        <span class="badge bg-danger">
 
-                <!-- VALOR -->
+                            Vencida
 
-                <td>
+                        </span>
 
-                    <strong>
+                        <%
 
-                        $<%=m.getValorPagado()%>
+                        }else if(m.getDiasRestantes() <= 5){
 
-                    </strong>
+                        %>
 
-                </td>
+                        <span class="badge bg-warning text-dark">
 
+                            Vence en <%=m.getDiasRestantes()%> día(s)
 
-                <!-- ESTADO -->
+                        </span>
 
-                <td>
+                        <%
 
-                    <%
-                        boolean vigente =
-                                m.getFechaFin() != null &&
-                                        !m.getFechaFin().isBefore(
-                                                java.time.LocalDate.now()
-                                        );
-                    %>
+                        }else{
 
+                        %>
 
-                    <% if(vigente){ %>
+                        <span class="badge bg-success">
 
-                    <span class="badge bg-success badge-estado">
+                            Vigente
 
-                        <i class="bi bi-check-circle-fill me-1"></i>
+                        </span>
 
-                        Vigente
+                        <%
 
-                    </span>
+                            }
 
-                    <% } else { %>
+                        %>
 
-                    <span class="badge bg-danger badge-estado">
+                    </td>
 
-                        <i class="bi bi-x-circle-fill me-1"></i>
+                    <td>
 
-                        Vencida
+                        <a href="membresias?accion=editar&id=<%=m.getIdMembresia()%>"
+                           class="btn btn-warning btn-sm">
 
-                    </span>
+                            <i class="bi bi-pencil-square"></i>
 
-                    <% } %>
+                        </a>
 
-                </td>
+                        <a href="membresias?accion=eliminar&id=<%=m.getIdMembresia()%>"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar esta membresía?')">
 
+                            <i class="bi bi-trash-fill"></i>
 
-                <!-- ACCIONES -->
+                        </a>
 
-                <td class="text-center">
+                    </td>
 
+                </tr>
 
-                    <a href="membresias?accion=editar&id=<%=m.getIdMembresia()%>"
-                       class="btn btn-warning btn-action me-1"
-                       title="Editar">
+                <%
 
-                        <i class="bi bi-pencil-fill"></i>
+                        }
 
-                    </a>
+                    }
 
+                %>
 
-                    <a href="membresias?accion=eliminar&id=<%=m.getIdMembresia()%>"
-                       class="btn btn-danger btn-action"
-                       title="Eliminar"
-                       onclick="return confirm('¿Está seguro de eliminar esta membresía?');">
+                </tbody>
 
-                        <i class="bi bi-trash-fill"></i>
+            </table>
 
-                    </a>
+        </div>
 
+        <div class="card-footer text-end">
 
-                </td>
+            <a href="index.jsp"
+               class="btn btn-secondary">
 
+                <i class="bi bi-house-fill"></i>
 
-            </tr>
+                Inicio
 
+            </a>
 
-            <%
-                }
-
-            } else {
-            %>
-
-
-            <tr>
-
-                <td colspan="7"
-                    class="text-center py-5">
-
-                    <i class="bi bi-award display-4 text-muted"></i>
-
-                    <p class="mt-3 mb-0 text-muted">
-
-                        No hay membresías registradas.
-
-                    </p>
-
-                    <a href="membresias?accion=nuevo"
-                       class="btn btn-warning mt-3">
-
-                        <i class="bi bi-plus-circle me-1"></i>
-
-                        Registrar primera membresía
-
-                    </a>
-
-                </td>
-
-            </tr>
-
-
-            <%
-                }
-            %>
-
-
-            </tbody>
-
-        </table>
+        </div>
 
     </div>
 
 </div>
 
+</body>
 
-<%@include file="includes/footer.jsp"%>
+</html>

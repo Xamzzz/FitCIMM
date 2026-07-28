@@ -17,6 +17,8 @@ public class Membresia {
 
     private BigDecimal valorPagado;
 
+    private long diasRestantes;
+
     public Membresia() {
     }
 
@@ -66,6 +68,14 @@ public class Membresia {
 
     public void setValorPagado(BigDecimal valorPagado) {
         this.valorPagado = valorPagado;
+    }
+
+    public long getDiasRestantes() {
+        return diasRestantes;
+    }
+
+    public void setDiasRestantes(long diasRestantes) {
+        this.diasRestantes = diasRestantes;
     }
 
     @Override

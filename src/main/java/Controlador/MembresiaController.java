@@ -141,11 +141,6 @@ public class MembresiaController extends HttpServlet {
 
             membresia.setSocio(socio);
             membresia.setPlan(plan);
-
-            membresia.setFechaInicio(
-                    LocalDate.parse(
-                            request.getParameter("fechaInicio")));
-
             service.registrar(membresia);
 
             response.sendRedirect("membresias?accion=listar");

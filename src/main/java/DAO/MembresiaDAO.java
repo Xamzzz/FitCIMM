@@ -99,6 +99,12 @@ public class MembresiaDAO {
                 membresia.setValorPagado(
                         rs.getBigDecimal("valor_pagado"));
 
+                long dias = java.time.temporal.ChronoUnit.DAYS.between(
+                        java.time.LocalDate.now(),
+                        membresia.getFechaFin());
+
+                membresia.setDiasRestantes(dias);
+
                 lista.add(membresia);
 
             }
@@ -260,6 +266,41 @@ public class MembresiaDAO {
             }
 
         }
+
+    }
+
+    public java.time.LocalDate obtenerUltimaFechaFin(int idSocio) throws SQLException {
+
+        String sql = """
+        SELECT MAX(fecha_fin) AS ultima_fecha
+        FROM membresia
+        WHERE id_Socio = ?
+        """;
+
+        try (Connection con = Conexion.obtener();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idSocio);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+
+                    Date fecha = rs.getDate("ultima_fecha");
+
+                    if (fecha != null) {
+
+                        return fecha.toLocalDate();
+
+                    }
+
+                }
+
+            }
+
+        }
+
+        return null;
 
     }
 }
