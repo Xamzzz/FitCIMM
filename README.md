@@ -14,7 +14,7 @@ Requisitos previos
 Pasos de instalacion
 - ejeutar script de la base de datos "ScriptFitCIMM"
 - Inicia uno de los IDE mensionados en los requisitos previos
-- Clonar el repositorio mediante el enlace -> https://github.com/jorgesantiagoplazasprieto2008-lgtm/Java_FitCIMM.git
+- Clonar el repositorio mediante el enlace -> https://github.com/Xamzzz/FitCIMM.git
 - Configurar el recurso de la base de datos para su uso en el IDE
 - Editar la configuracion de depuracion el IDE usando el plugin "SmartTomcat", posteriormente indicar la ubicacion de la carpeta en la que se encuentra la version de tomcat mensionada en los requisitos previos y por ultimo indicar la carpeta del proyecto denominada "Vista" para su uso.
 
